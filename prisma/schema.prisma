@@ -1,0 +1,42 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  name      String?
+  createdAt DateTime @default(now())
+  
+  subscriptionTier String    @default("free") // free, gold
+  subscriptionEndsAt DateTime?
+  
+  results   GameResult[]
+  profile   Profile?
+}
+
+model GameResult {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  gameId    String
+  score     Int
+  playedAt  DateTime @default(now())
+}
+
+model Profile {
+  id             String  @id @default(cuid())
+  userId         String  @unique
+  user           User    @relation(fields: [userId], references: [id])
+  fontSize       String  @default("medium") // small, medium, large
+  soundEnabled   Boolean @default(true)
+  notificationsEnabled Boolean @default(true)
+  gameSpeed      String  @default("normal") // slow, normal, fast
+}

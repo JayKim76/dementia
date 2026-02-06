@@ -1,26 +1,64 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Premium Senior-Friendly Palette */
+  --background: #fcfcf9;
+  /* Soft Warm Cream */
+  --foreground: #2d2d2d;
+  /* Soft Black for high readability */
+  --primary: #FF8F5E;
+  /* Warm Vitality Orange */
+  --primary-foreground: #ffffff;
+  --secondary: #6AB04C;
+  /* Calm Nature Green */
+  --secondary-foreground: #ffffff;
+  --accent: #FFD32A;
+  /* Attention Yellow */
+  --muted: #f1f2f6;
+  --muted-foreground: #576574;
+  /* Darker Gray for WCAG AA compliance */
+  --card: #ffffff;
+  --card-foreground: #2d2d2d;
+  --border: #dfe4ea;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-border: var(--border);
+  --font-sans: var(--font-noto-sans-kr);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #1e1e1e;
+    /* Eye-comfort Dark Gray */
+    --foreground: #f5f5f5;
+    --primary: #ff9f73;
+    --primary-foreground: #1e1e1e;
+    --secondary: #8bc34a;
+    --secondary-foreground: #1e1e1e;
+    --muted: #2f3640;
+    --muted-foreground: #a4b0be;
+    --card: #2f3640;
+    --card-foreground: #f5f5f5;
+    --border: #4d4d4d;
   }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), sans-serif;
+  word-break: keep-all;
+  /* Korean typography best practice */
 }
